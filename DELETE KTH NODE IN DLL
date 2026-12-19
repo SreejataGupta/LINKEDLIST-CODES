@@ -1,0 +1,96 @@
+public class DoublyLinkedList {
+
+    static class Node {
+        int data;
+        Node prev;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+        }
+    }
+
+    /**
+     * Deletes the k-th node (1-indexed) and returns the new head.
+     */
+    public static Node deleteKthNode(Node head, int k) {
+        if (head == null || k <= 0) {
+            return head;
+        }
+
+        Node current = head;
+        int count = 1;
+
+        // Move to the k-th node
+        while (current != null && count < k) {
+            current = current.next;
+            count++;
+        }
+
+        // k is larger than the list length
+        if (current == null) {
+            return head;
+        }
+
+        Node prevNode = current.prev;
+        Node nextNode = current.next;
+
+        // Case 1: Only one node in the list
+        if (prevNode == null && nextNode == null) {
+            return null;
+        }
+
+        // Case 2: Deleting the head
+        if (prevNode == null) {
+            head = nextNode;
+            head.prev = null;
+            current.next = null;
+            return head;
+        }
+
+        // Case 3: Deleting the tail
+        if (nextNode == null) {
+            prevNode.next = null;
+            current.prev = null;
+            return head;
+        }
+
+        // Case 4: Deleting a middle node
+        prevNode.next = nextNode;
+        nextNode.prev = prevNode;
+        current.prev = null;
+        current.next = null;
+
+        return head;
+    }
+
+    public static void printList(Node head) {
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data);
+            if (temp.next != null) System.out.print(" <-> ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        Node head = new Node(10);
+        Node n2 = new Node(20);
+        Node n3 = new Node(30);
+        Node n4 = new Node(40);
+
+        head.next = n2; n2.prev = head;
+        n2.next = n3; n3.prev = n2;
+        n3.next = n4; n4.prev = n3;
+
+        head = deleteKthNode(head, 2); // Deletes 20
+        printList(head);               // 10 <-> 30 <-> 40
+
+        head = deleteKthNode(head, 1); // Deletes 10
+        printList(head);               // 30 <-> 40
+
+        head = deleteKthNode(head, 2); // Deletes 40
+        printList(head);               // 30
+    }
+}
