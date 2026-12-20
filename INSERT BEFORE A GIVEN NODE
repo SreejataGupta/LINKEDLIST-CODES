@@ -1,0 +1,68 @@
+
+class Node {
+    int data;
+    Node prev;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+    }
+}
+
+public class Main {
+
+    static Node head;
+
+    static void insertBeforeGivenNode(Node temp, int value) {
+
+        if (temp == null) {
+            System.out.println("Given node does not exist");
+            return;
+        }
+
+        Node newNode = new Node(value);
+
+        newNode.next = temp;
+        newNode.prev = temp.prev;
+
+        if (temp.prev != null) {
+            temp.prev.next = newNode;
+        } else {
+            head = newNode;
+        }
+
+        temp.prev = newNode;
+    }
+
+    static void display() {
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        head = new Node(10);
+
+        Node second = new Node(20);
+        Node third = new Node(30);
+        Node fourth = new Node(40);
+
+        head.next = second;
+        second.prev = head;
+
+        second.next = third;
+        third.prev = second;
+
+        third.next = fourth;
+        fourth.prev = third;
+
+        // Insert 25 before node 30
+        insertBeforeGivenNode(third, 25);
+
+        display();
+    }
+}
