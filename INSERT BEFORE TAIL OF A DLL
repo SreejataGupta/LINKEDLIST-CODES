@@ -1,0 +1,67 @@
+
+class Node {
+    int data;
+    Node prev;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
+    }
+}
+
+public class Main {
+
+    static Node head;
+    static Node tail;
+
+    static void insertBeforeTail(int data) {
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = tail = newNode;
+            return;
+        }
+
+        if (head == tail) {
+            newNode.next = tail;
+            tail.prev = newNode;
+            head = newNode;
+            return;
+        }
+
+        Node secondLast = tail.prev;
+
+        newNode.next = tail;
+        newNode.prev = secondLast;
+
+        secondLast.next = newNode;
+        tail.prev = newNode;
+    }
+
+    static void display() {
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+    }
+
+    public static void main(String[] args) {
+        head = new Node(10);
+        Node second = new Node(20);
+        tail = new Node(30);
+
+        head.next = second;
+        second.prev = head;
+
+        second.next = tail;
+        tail.prev = second;
+
+        insertBeforeTail(25);
+
+        display();
+    }
+}
