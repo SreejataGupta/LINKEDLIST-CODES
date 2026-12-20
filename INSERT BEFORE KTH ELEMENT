@@ -1,0 +1,80 @@
+
+class Node {
+    int data;
+    Node prev;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+    }
+}
+
+public class Main {
+
+    static Node head;
+
+    static void insertBeforeKth(int data, int k) {
+        Node newNode = new Node(data);
+
+        if (k == 1) {
+            newNode.next = head;
+
+            if (head != null) {
+                head.prev = newNode;
+            }
+
+            head = newNode;
+            return;
+        }
+
+        Node temp = head;
+        int count = 1;
+
+        while (temp != null && count < k) {
+            temp = temp.next;
+            count++;
+        }
+
+        if (temp == null) {
+            System.out.println("Invalid position");
+            return;
+        }
+
+        Node back = temp.prev;
+
+        newNode.next = temp;
+        newNode.prev = back;
+
+        back.next = newNode;
+        temp.prev = newNode;
+    }
+
+    static void display() {
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+    }
+
+    public static void main(String[] args) {
+        head = new Node(10);
+        Node second = new Node(20);
+        Node third = new Node(30);
+        Node fourth = new Node(40);
+
+        head.next = second;
+        second.prev = head;
+
+        second.next = third;
+        third.prev = second;
+
+        third.next = fourth;
+        fourth.prev = third;
+
+        insertBeforeKth(25, 3);
+
+        display();
+    }
+}
